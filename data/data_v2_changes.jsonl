@@ -12,8 +12,8 @@
 {"image": "2015_00646", "changes": [{"action": "relabel", "from": "Bicycle", "to": "People", "box": [1066.0, 208.0, 1109.0, 284.0], "pred_conf": 0.849}]}
 {"image": "2015_00815", "changes": [{"action": "add_missing", "cls": "Car", "box": [58.3, 297.2, 146.4, 344.8], "pred_conf": 0.835}]}
 {"image": "2015_01197", "changes": [{"action": "add_missing", "cls": "People", "box": [351.9, 741.8, 424.6, 900.6], "pred_conf": 0.805}]}
-{"image": "2015_01368", "changes": [{"action": "add_missing", "cls": "Bottle", "box": [0.0, 75.0, 41.7, 413.4], "pred_conf": 0.847}]}
-{"image": "2015_01369", "changes": [{"action": "add_missing", "cls": "Bottle", "box": [0.0, 30.8, 57.1, 389.5], "pred_conf": 0.853}]}
+{"image": "2015_01368", "changes": [{"action": "add_missing", "cls": "Bottle", "box": [0.0, 75.0, 41.7, 413.4], "pred_conf": 0.847}, {"action": "drop_degenerate", "cls": "Bottle", "why": "norm_w=0.065 norm_h=0.792 area=0.052 aspect=0.08"}]}
+{"image": "2015_01369", "changes": [{"action": "add_missing", "cls": "Bottle", "box": [0.0, 30.8, 57.1, 389.5], "pred_conf": 0.853}, {"action": "drop_degenerate", "cls": "Bottle", "why": "norm_w=0.089 norm_h=0.840 area=0.075 aspect=0.11"}]}
 {"image": "2015_01375", "changes": [{"action": "relabel", "from": "Chair", "to": "People", "box": [398.0, 162.0, 636.0, 422.0], "pred_conf": 0.863}]}
 {"image": "2015_01444", "changes": [{"action": "add_missing", "cls": "Table", "box": [38.7, 453.1, 405.5, 640.0], "pred_conf": 0.822}]}
 {"image": "2015_01465", "changes": [{"action": "add_missing", "cls": "Bottle", "box": [63.7, 272.4, 188.5, 499.4], "pred_conf": 0.821}]}
@@ -92,8 +92,6 @@
 {"image": "2015_07326", "changes": [{"action": "relabel", "from": "Table", "to": "Chair", "box": [1036.0, 466.0, 1280.0, 712.0], "pred_conf": 0.773}]}
 {"image": "2015_00289", "changes": [{"action": "drop_degenerate", "cls": "Bicycle", "why": "norm_w=0.980 norm_h=0.923 area=0.904 aspect=1.06"}]}
 {"image": "2015_00519", "changes": [{"action": "drop_degenerate", "cls": "Bicycle", "why": "norm_w=0.937 norm_h=0.981 area=0.919 aspect=0.95"}]}
-{"image": "2015_01368", "changes": [{"action": "drop_degenerate", "cls": "Bottle", "why": "norm_w=0.065 norm_h=0.792 area=0.052 aspect=0.08"}]}
-{"image": "2015_01369", "changes": [{"action": "drop_degenerate", "cls": "Bottle", "why": "norm_w=0.089 norm_h=0.840 area=0.075 aspect=0.11"}]}
 {"image": "2015_01461", "changes": [{"action": "drop_degenerate", "cls": "Bottle", "why": "norm_w=0.064 norm_h=0.531 area=0.034 aspect=0.12"}]}
 {"image": "2015_01688", "changes": [{"action": "drop_degenerate", "cls": "People", "why": "norm_w=0.918 norm_h=0.981 area=0.900 aspect=0.94"}]}
 {"image": "2015_01815", "changes": [{"action": "drop_degenerate", "cls": "Bottle", "why": "norm_w=0.077 norm_h=0.753 area=0.058 aspect=0.10"}]}

@@ -72,13 +72,16 @@ yolo detect train data=dataset.yaml model=yolo11n.pt imgsz=640 epochs=20 batch=1
 | 松框候选 | 同类匹配 0.3≤IoU<0.5 | 99 |
 | 幽灵框候选 | GT 框附近无任何预测（IoU<0.3） | 29 |
 
-人工抽查确认存在真错标，例：`2015_01735` 酒杯被标成 `Bottle`，模型以 0.83 置信度判为 `Cup`
-（annotated 对照图见 `docs/issue_examples/`）。
+人工抽查确认存在真错标，例：`2015_01735` 酒杯被标成 `Bottle`，模型以 0.83 置信度判为 `Cup`：
+
+![wrong class example](docs/issue_examples/WRONG_CLASS_2015_01735.jpg)
+
+更多对照图（GT 红框 / 模型预测绿框）见 `docs/issue_examples/`。
 
 ### 4.3 数据优化 v2
 
 `scripts/make_dataset_v2.py` + `scripts/fix_v2_degenerate.py`，只改 **train**，val/test 原样保留；
-共 **134 处修改**，
+共 **134 处修改**（分布在 126 张图上），
 逐条记录在 `data/data_v2_changes.jsonl`：
 
 | 规则 | 动作 | 数量 |
@@ -99,9 +102,15 @@ yolo detect train data=dataset.yaml model=yolo11n.pt imgsz=640 epochs=20 batch=1
 | 模型 | mAP@0.5 | mAP@0.5:0.95 | Precision | Recall |
 |---|---|---|---|---|
 | A（原始标注） | 0.7005 | 0.4458 | 0.7463 | 0.6136 |
-| B（v2 数据） | 训练中 | - | - | - |
+| B（v2 数据） | 0.6936 | 0.4443 | 0.7605 | 0.6022 |
 
+mAP@50 由 0.7005 → 0.6936（-0.0068），mAP@50-95 由 0.4458 → 0.4443（-0.0015）。
 
+**结果解读**（数字全部来自 `results/*.csv`）：A/B 唯一变量是训练标注，val/test 完全未改。B 的
+Precision 上升、Recall 下降，说明重标与补框让模型在易混类别上更保守；两次训练都在第 20 轮才达到
+各自最好值（尚未收敛），0.0068 的 mAP@0.5 差距落在单种子、20 epoch 的波动范围内，不能据此断定
+v2 数据更好或更差。v2 只改动了 18959 个训练框中的 134 个（0.7%），
+量级本身很小；要让数据修复的收益稳定显现，需要更长训练（如 50~100 epoch）与多 seed 均值对比。
 
 （训练过程中每轮完整指标见 `results/*_results.csv`；A 与 B 使用同一随机种子 seed=0、同 epoch 数、
 同 batch，唯一变量是训练标注。）
@@ -114,7 +123,7 @@ yolo detect train data=dataset.yaml model=yolo11n.pt imgsz=640 epochs=20 batch=1
 image_id 顺序完全一致。提交文件：
 
 - `submissions/submission_baseline.csv`（模型 A）
-
+- `submissions/submission_v2.csv`（模型 B）
 
 ## 7. 运行演示（GIF）
 

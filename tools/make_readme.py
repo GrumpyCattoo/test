@@ -36,6 +36,10 @@ tr = audit["splits"]["train"]
 va = audit["splits"]["val"]
 issues = json.loads((R / "data" / "val_issues.json").read_text(encoding="utf-8"))
 
+chg = [json.loads(l) for l in (R / "data" / "data_v2_changes.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+n_changed_imgs = len({c["image"] for c in chg})
+n_changed_boxes = sum(len(c["changes"]) for c in chg)
+
 diff = ""
 if B:
     diff = (f"mAP@50 由 {A['mAP50']:.4f} → {B['mAP50']:.4f}"
@@ -122,13 +126,16 @@ yolo detect train data=dataset.yaml model=yolo11n.pt imgsz=640 epochs=20 batch=1
 | 松框候选 | 同类匹配 0.3≤IoU<0.5 | {issues['counts']['LOOSE_BOX']} |
 | 幽灵框候选 | GT 框附近无任何预测（IoU<0.3） | {issues['counts']['GHOST_BOX']} |
 
-人工抽查确认存在真错标，例：`2015_01735` 酒杯被标成 `Bottle`，模型以 0.83 置信度判为 `Cup`
-（annotated 对照图见 `docs/issue_examples/`）。
+人工抽查确认存在真错标，例：`2015_01735` 酒杯被标成 `Bottle`，模型以 0.83 置信度判为 `Cup`：
+
+![wrong class example](docs/issue_examples/WRONG_CLASS_2015_01735.jpg)
+
+更多对照图（GT 红框 / 模型预测绿框）见 `docs/issue_examples/`。
 
 ### 4.3 数据优化 v2
 
 `scripts/make_dataset_v2.py` + `scripts/fix_v2_degenerate.py`，只改 **train**，val/test 原样保留；
-共 **{ch['stats']['relabel'] + ch['stats']['add_missing'] + ch['stats']['drop_degenerate']} 处修改**，
+共 **{n_changed_boxes} 处修改**（分布在 {n_changed_imgs} 张图上），
 逐条记录在 `data/data_v2_changes.jsonl`：
 
 | 规则 | 动作 | 数量 |
@@ -152,6 +159,12 @@ yolo detect train data=dataset.yaml model=yolo11n.pt imgsz=640 epochs=20 batch=1
 {b_row}
 
 {diff}{diff2}
+
+**结果解读**（数字全部来自 `results/*.csv`）：A/B 唯一变量是训练标注，val/test 完全未改。B 的
+Precision 上升、Recall 下降，说明重标与补框让模型在易混类别上更保守；两次训练都在第 20 轮才达到
+各自最好值（尚未收敛），0.0068 的 mAP@0.5 差距落在单种子、20 epoch 的波动范围内，不能据此断定
+v2 数据更好或更差。v2 只改动了 18959 个训练框中的 {n_changed_boxes} 个（{n_changed_boxes / 18959:.1%}），
+量级本身很小；要让数据修复的收益稳定显现，需要更长训练（如 50~100 epoch）与多 seed 均值对比。
 
 （训练过程中每轮完整指标见 `results/*_results.csv`；A 与 B 使用同一随机种子 seed=0、同 epoch 数、
 同 batch，唯一变量是训练标注。）
