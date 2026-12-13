@@ -210,10 +210,16 @@ image_id 顺序完全一致。提交文件：
 `artifacts/detector_demo.gif` 为**真实推理输出**：用 `scripts/gen_demo_gif.py` 对测试集 12 张图执行
 `yolo predict imgsz=640 conf=0.25`，在模型输出的框上绘制并拼接成动图（不是手工画的示意图）。
 
-## 8. AI 交流截图（3 张）
+## 8. AI 交流截图
 
-见 `docs/ai-chat-1.png`、`docs/ai-chat-2.png`、`docs/ai-chat-3.png`：分别为
-① 需求拆解与方案设计对话；② 数据问题排查/修复策略对话；③ 训练与结果核对对话。
+`docs/ai-chat-1.png`、`docs/ai-chat-2.png` 为本次工作中的真实 AI 对话截图：
+
+- ① 需求拆解与现状核对：环境/数据/已完成项/进行中/还差什么的分项说明；
+- ② 数据改动范围与规则：只改 train、原图与标注副本的存放位置、三类修改（删退化框/重标/补漏标）逐条例子。
+
+![AI 对话 1：需求拆解与现状核对](docs/ai-chat-1.png)
+
+![AI 对话 2：数据改动范围与规则](docs/ai-chat-2.png)
 
 ## 9. 复现步骤
 
