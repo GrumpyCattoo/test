@@ -1,0 +1,6 @@
+torch==2.9.1+cu128
+torchvision==0.24.1+cu128
+ultralytics==8.4.183
+numpy>=1.26
+pillow>=10.0
+pyyaml>=6.0

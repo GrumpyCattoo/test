@@ -1,0 +1,21 @@
+# dataset & caches (never committed)
+data/the-3lc-low-light-detection-challenge-v3/
+data/kit/
+**/*.zip
+**/*.cache
+**/images/
+**/labels/
+runs/
+*.log
+*.tmp
+
+# secrets
+kaggle.json
+.kaggle/
+*kaggle*.json
+**/3lc_api_key
+.env
+
+# os junk
+Thumbs.db
+desktop.ini

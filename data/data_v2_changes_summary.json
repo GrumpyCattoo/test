@@ -1,0 +1,47 @@
+{
+  "split": "train",
+  "images": 5910,
+  "stats": {
+    "relabel": 49,
+    "add_missing": 47,
+    "drop_degenerate": 38
+  },
+  "relabel_pairs": {
+    "Bicycle->People": 6,
+    "People->Bicycle": 1,
+    "Bicycle->Motorbike": 1,
+    "Chair->People": 7,
+    "Chair->Cup": 1,
+    "Bottle->Cup": 1,
+    "People->Motorbike": 5,
+    "Cat->Car": 1,
+    "Car->Bus": 1,
+    "Motorbike->Car": 1,
+    "Cat->Dog": 3,
+    "Table->Chair": 2,
+    "People->Chair": 1,
+    "Bottle->Chair": 1,
+    "Table->People": 3,
+    "Dog->People": 1,
+    "Dog->Cat": 2,
+    "Motorbike->People": 7,
+    "Motorbike->Bicycle": 3,
+    "People->Table": 1
+  },
+  "add_by_class": {
+    "Car": 16,
+    "Bus": 6,
+    "People": 6,
+    "Bottle": 5,
+    "Table": 7,
+    "Cup": 5,
+    "Boat": 1,
+    "Motorbike": 1
+  },
+  "log": "D:\\Downloads\\exdark_v2\\changes_train.jsonl",
+  "degenerate_fix": {
+    "images": 36,
+    "boxes": 38,
+    "rule": "norm_area>0.9 or aspect>8"
+  }
+}
