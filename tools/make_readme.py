@@ -52,6 +52,24 @@ else:
 b_row = (f"| B（v2 数据） | {B['mAP50']:.4f} | {B['mAP5095']:.4f} | {B['P']:.4f} | {B['R']:.4f} |"
          if B else "| B（v2 数据） | 训练中 | - | - | - |")
 
+per_class_section = ""
+pc_path = R / "results" / "per_class.json"
+if pc_path.exists():
+    pc = json.loads(pc_path.read_text(encoding="utf-8"))
+    lines = []
+    for n in pc["A"]["per_class_map50"]:
+        a50 = pc["A"]["per_class_map50"][n]
+        b50 = pc["B"]["per_class_map50"][n]
+        lines.append(f"| {n} | {a50:.4f} | {b50:.4f} | {b50 - a50:+.4f} |")
+    table = ("| 类别 | A | B | Δ(B−A) |\n|---|---|---|---|\n" + "\n".join(lines))
+    per_class_section = table + """
+
+分类别的变化与整体一致：0.7% 的标注改动只让逐类 mAP@0.5 在 ±0.02 内浮动，Bottle / People
+略有提升，Car / Bicycle 略降。结合整体指标，可判断本规模的数据修正对 20 epoch 小模型而言
+落在训练噪声内；若追求可测量的提升，应改为「只删/只改、不把模型预测补进训练标签」，并用
+多 seed 取均值验证。
+"""
+
 text = f"""# 2026 实验室技术考核 · V1 低光照环境目标检测（3LC / ExDark）
 
 > 方向：计算机视觉 · V1 低照度环境目标检测（3LC）
@@ -168,6 +186,10 @@ v2 数据更好或更差。v2 只改动了 18959 个训练框中的 {n_changed_b
 
 （训练过程中每轮完整指标见 `results/*_results.csv`；A 与 B 使用同一随机种子 seed=0、同 epoch 数、
 同 batch，唯一变量是训练标注。）
+
+### 5.1 分类别 mAP@0.5 对比
+
+{per_class_section}
 
 ## 6. 预测与提交 CSV
 
